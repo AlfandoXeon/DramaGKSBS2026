@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0369A1">
   <title>Soundboard Drama Natal - GKSBS Sumberhadi</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -14,9 +18,14 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-block">
-        <p class="event-label">Drama Natal 22 Desember, GKSBS Sumberhadi</p>
-        <h1 class="site-title">Soundboard Narator</h1>
+      <div class="header-top-row">
+        <div class="brand-block">
+          <p class="event-label">Drama Natal 22 Desember, GKSBS Sumberhadi</p>
+          <h1 class="site-title">Soundboard Narator</h1>
+        </div>
+        <button type="button" class="btn-install" id="btn-install-app" hidden>
+          Pasang di HP
+        </button>
       </div>
 
       <nav class="drama-tabs" id="drama-tabs" role="tablist" aria-label="Pilih urutan drama"></nav>
@@ -75,7 +84,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>Drama Natal GKSBS Sumberhadi</p>
-      <p>Tekan kartu lain untuk langsung berpindah lagu secara halus.</p>
+      <p id="offline-status" aria-live="polite">Tekan kartu lain untuk langsung berpindah lagu secara halus.</p>
     </div>
   </footer>
 

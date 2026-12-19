@@ -26,7 +26,9 @@
     statusBar: document.getElementById("status-bar"),
     statusMain: document.getElementById("status-main"),
     statusNotice: document.getElementById("status-notice"),
-    btnStopActive: document.getElementById("btn-stop-active")
+    btnStopActive: document.getElementById("btn-stop-active"),
+    btnInstallApp: document.getElementById("btn-install-app"),
+    offlineStatus: document.getElementById("offline-status")
   };
 
   const cardRefs = new Map();
@@ -377,7 +379,101 @@
     });
   }
 
+  function collectAllAudioUrls() {
+    const urls = [];
+    config.dramas.forEach(function (drama) {
+      if (drama.status === "ready" && Array.isArray(drama.cues)) {
+        drama.cues.forEach(function (cue) {
+          const encoded = cue.file
+            .split("/")
+            .map(function (seg) {
+              return encodeURIComponent(seg);
+            })
+            .join("/");
+          urls.push(new URL(encoded, window.location.href).href);
+        });
+      }
+    });
+    return Array.from(new Set(urls));
+  }
+
+  function initPWA() {
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (dom.btnInstallApp) {
+        dom.btnInstallApp.hidden = false;
+      }
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      if (dom.btnInstallApp) {
+        dom.btnInstallApp.hidden = true;
+      }
+    });
+
+    if (dom.btnInstallApp) {
+      dom.btnInstallApp.addEventListener("click", async function () {
+        if (!deferredInstallPrompt) {
+          return;
+        }
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        dom.btnInstallApp.hidden = true;
+      });
+    }
+
+    if (
+      !("serviceWorker" in navigator) ||
+      (window.location.protocol !== "https:" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1")
+    ) {
+      return;
+    }
+
+    navigator.serviceWorker.addEventListener("message", function (event) {
+      const data = event.data;
+      if (!data || data.type !== "AUDIO_CACHE_PROGRESS" || !dom.offlineStatus) {
+        return;
+      }
+      if (data.done && data.cached === data.total) {
+        dom.offlineStatus.textContent =
+          "Semua audio (" + data.total + " file) tersimpan di perangkat. Siap digunakan offline.";
+      } else if (data.done) {
+        dom.offlineStatus.textContent =
+          data.cached + " dari " + data.total + " audio tersimpan di perangkat.";
+      } else {
+        dom.offlineStatus.textContent =
+          "Menyimpan audio untuk mode offline (" + data.cached + "/" + data.total + ")...";
+      }
+    });
+
+    window.addEventListener("load", function () {
+      navigator.serviceWorker
+        .register("./sw.js")
+        .then(function () {
+          return navigator.serviceWorker.ready;
+        })
+        .then(function (registration) {
+          const worker = registration.active || navigator.serviceWorker.controller;
+          if (worker) {
+            worker.postMessage({
+              type: "CACHE_ALL_AUDIO",
+              urls: collectAllAudioUrls()
+            });
+          }
+        })
+        .catch(function (err) {
+          console.error("Pendaftaran Service Worker gagal:", err);
+        });
+    });
+  }
+
   bindGlobalControls();
   renderDramaTabs();
   renderCurrentDrama();
+  initPWA();
 })();

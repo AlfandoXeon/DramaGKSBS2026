@@ -107,6 +107,39 @@ a:focus-visible {
   padding-block: 16px;
 }
 
+.header-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-install {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--blue-primary);
+  background-color: var(--bg-tint);
+  color: var(--blue-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-install:hover {
+  background-color: var(--blue-primary);
+  color: var(--text-on-primary);
+}
+
+.btn-install[hidden] {
+  display: none;
+}
+
 .event-label {
   margin: 0 0 2px;
   font-size: 0.9375rem;

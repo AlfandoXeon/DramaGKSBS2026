@@ -1,0 +1,26 @@
+{
+  "name": "Soundboard Drama Natal - GKSBS Sumberhadi",
+  "short_name": "Soundboard Natal",
+  "description": "Pemutar backsound dan efek suara untuk narator Drama Natal GKSBS Sumberhadi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#EEF6FF",
+  "theme_color": "#0369A1",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
