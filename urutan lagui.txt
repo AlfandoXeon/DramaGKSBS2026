@@ -1,0 +1,29 @@
+Jadi begini..
+saya ingin membuat sound card untuk drama besok dalam bentuk HTML, css, dan JS untuk drama natal 22 desember besok
+GKSBS SUMBERHADI
+
+Yang dimana, ini nanti akan digunakan oleh narator, untuk backsound drama..
+Anda paham sound card kan?
+
+nah nanti untuk urutannya seperti ini
+btw, anda pahami dulu semua lagu yang ada pada proyek ini,
+
+
+list lagu
+1. Opening E:\kontenn\mentahan bahann\Proyek Darma Ibu\Opening Natal #1.mp3
+2. Holy night E:\kontenn\mentahan bahann\Proyek Darma Ibu\O Holy Night - Joslin - Christmas.mp3
+3. Sound effect magic E:\kontenn\mentahan bahann\Proyek Darma Ibu\15 Magic Sound Effects.mp3
+4. Holy night lagi ( oya nanti sekalian kasih urutan nya aja ya tapi tetep make 1 file saja )
+5. Suara bayi lahir E:\kontenn\mentahan bahann\Proyek Darma Ibu\Baby Crying Sound Effect.mp3
+6. Hai dunia gembiralah E:\kontenn\mentahan bahann\Proyek Darma Ibu\HAI DUNIA GEMBIRALAH [KARAOKE] LAGU ROHANI.mp3
+7. Anak gembala E:\kontenn\mentahan bahann\Proyek Darma Ibu\Tasya anak gembala_audio.mp3
+8. DJ Malaikat E:\kontenn\mentahan bahann\Proyek Darma Ibu\Malaikat - DJ Arabic Jedug Full Bass - Bass Glerr Mantap Cocok Buat Sound Hajatan.mp3
+9. Karaoke Yesys lahir  E:\kontenn\mentahan bahann\Proyek Darma Ibu\Karaoke - Yesus Lahir lagu anak sekolah Minggu.mp3
+
+
+nanti semua lagu lagu tersebut ada button nya, dan kalau memungkinkan anda bisa memberikan efek fade pada masing masing audio
+buat design yang konsisten dengan 1 warna saja, dan tampilan yang responsive pada semua device
+
+untuk hasil akhir, niatnya semua program dan proyek proyeknya akan saya hosting ke github pages..
+unutk design saya ingin anda buat light blue saja ya.. 
+perhatikan design agar mudah di baca dan di pahami oleh orang orang non IT
